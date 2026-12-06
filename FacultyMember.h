@@ -34,13 +34,13 @@ public:
     // ----- Constructors -----
     FacultyMember(); // Default constructor
     FacultyMember(int id, string name, string dept, string rank, string room); // Parameterized constructor
-    FacultyMember(const Member& m, string rank, string room); // Promote an existing Member
+    FacultyMember(const Member& m, const string& rank, const string& room); // Promote an existing Member
 
     // ----- Overrides from User / Member -----
-    void displayInfo() const override; // Prints faculty information
-    string getRole() const override; // Returns "Faculty"
-    int getBorrowingLimit() const override; // Higher limit than Member
-    int getMaxLoanDays() const override; // Longer loans than Member
+    void displayInfo() const; // Prints faculty information
+    string getRole() const; // Returns "Faculty"
+    int getBorrowingLimit() const; // Higher limit than Member
+    int getMaxLoanDays() const; // Longer loans than Member
 
     // ----- Getters -----
     string getAcademicRank() const;

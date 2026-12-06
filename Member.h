@@ -37,8 +37,8 @@ public:
     Member(int id, string name, string dept); // Parameterized constructor
 
     // ----- Overrides from User -----
-    void displayInfo() const override; // Prints member information
-    string getRole() const override; // Returns the role name
+    void displayInfo() const; // Prints member information
+    string getRole() const; // Returns the role name
 
     // ----- Virtual functions (derived classes MAY override) -----
     virtual int getBorrowingLimit() const; // Max books allowed at once
