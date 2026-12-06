@@ -27,7 +27,7 @@ protected:
     int userId; // Unique id of the user
     string name; // Full name of the user
     string department; // Department the user belongs to
-    static int totalUsers; // Number of User objects currently alive
+    static int totalUsers; // Number of User objects created so far
 
 public:
     // ----- Constructors / Destructor -----
