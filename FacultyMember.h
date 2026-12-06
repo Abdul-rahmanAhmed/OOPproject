@@ -11,32 +11,34 @@
 #include <string>
 #include "Member.h"
 
+using namespace std;
+
 class FacultyMember : public Member
 {
 private:
     // ----- Attributes -----
-    std::string academicRank; // e.g. "Professor", "Lecturer"
-    std::string officeRoom; // Office room identifier
+    string academicRank; // e.g. "Professor", "Lecturer"
+    string officeRoom; // Office room identifier
 
 public:
     // ----- Constructors -----
     FacultyMember(); // Default constructor
-    FacultyMember(int id, std::string name, std::string dept, std::string rank, std::string room); // Parameterized constructor
-    FacultyMember(const Member& m, std::string rank, std::string room); // Promote an existing Member
+    FacultyMember(int id, string name, string dept, string rank, string room); // Parameterized constructor
+    FacultyMember(const Member& m, string rank, string room); // Promote an existing Member
 
     // ----- Overrides from User / Member -----
     void displayInfo() const override; // Prints faculty information
-    std::string getRole() const override; // Returns "Faculty"
+    string getRole() const override; // Returns "Faculty"
     int getBorrowingLimit() const override; // Higher limit than Member
     int getMaxLoanDays() const override; // Longer loans than Member
 
     // ----- Getters -----
-    std::string getAcademicRank() const;
-    std::string getOfficeRoom() const;
+    string getAcademicRank() const;
+    string getOfficeRoom() const;
 
     // ----- Setters -----
-    void setAcademicRank(std::string rank);
-    void setOfficeRoom(std::string room);
+    void setAcademicRank(string rank);
+    void setOfficeRoom(string room);
 };
 
 #endif // FACULTYMEMBER_H

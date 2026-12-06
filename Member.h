@@ -12,6 +12,8 @@
 #include <string>
 #include "User.h"
 
+using namespace std;
+
 class Member : public User
 {
 private:
@@ -22,11 +24,11 @@ private:
 public:
     // ----- Constructors -----
     Member(); // Default constructor
-    Member(int id, std::string name, std::string dept); // Parameterized constructor
+    Member(int id, string name, string dept); // Parameterized constructor
 
     // ----- Overrides from User -----
     void displayInfo() const override; // Prints member information
-    std::string getRole() const override; // Returns the role name
+    string getRole() const override; // Returns the role name
 
     // ----- Virtual functions (derived classes MAY override) -----
     virtual int getBorrowingLimit() const; // Max books allowed at once
@@ -45,4 +47,4 @@ public:
     void setTotalBorrowed(int count);
 };
 
-#endif
+#endif // MEMBER_H
