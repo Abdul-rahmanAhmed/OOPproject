@@ -16,7 +16,7 @@
 
 #include "LibrarySystem.h"
 
-// Constructor: initializes arrays to nullptr and seeds 6 sample books
+// Constructor: allocates dynamic pointer arrays and seeds 6 sample books
 LibrarySystem::LibrarySystem()
     : memberCount(0), bookCount(0), listCount(0), borrowingCount(0),
       nextMemberId(1), nextBookId(1), nextListId(1), nextBorrowingId(1) {
@@ -25,7 +25,6 @@ LibrarySystem::LibrarySystem()
     books = new Book*[MAX_BOOKS];
     readingLists = new ReadingList*[MAX_LISTS];
     borrowings = new Borrowing*[MAX_BORROWINGS];
-
 
     // Seed 6 sample books (unique IDs, positive copies, at least 1 REFERENCE book)
     books[bookCount++] = new Book(nextBookId++, "Introduction to Algorithms", "Thomas H. Cormen", BookCategory::TECHNOLOGY, BookFormat::PRINTED, 4);
@@ -209,8 +208,7 @@ void LibrarySystem::createReadingList() {
     }
 
     int memberId;
-    Member* member = nullptr;
-    while (member == nullptr) {
+    while (true) {
         cout << "Enter Member ID: ";
         if (!(cin >> memberId)) {
             cin.clear();
@@ -224,6 +222,8 @@ void LibrarySystem::createReadingList() {
             cout << "Error: Member ID must be positive.\n";
             continue;
         }
+        break;
+    }
 
     Member* member = findMember(memberId);
     if (member == nullptr) {
@@ -257,8 +257,7 @@ void LibrarySystem::createReadingList() {
 // Menu Option 3: Adds a book to an existing reading list using operator+=
 void LibrarySystem::addBookToList() {
     int listId;
-    ReadingList* list = nullptr;
-    while (list == nullptr) {
+    while (true) {
         cout << "Enter Reading List ID: ";
         if (!(cin >> listId)) {
             cin.clear();
@@ -272,6 +271,8 @@ void LibrarySystem::addBookToList() {
             cout << "Error: Reading List ID must be positive.\n";
             continue;
         }
+        break;
+    }
 
     ReadingList* list = findReadingList(listId);
     if (list == nullptr) {
@@ -280,8 +281,7 @@ void LibrarySystem::addBookToList() {
     }
 
     int bookId;
-    Book* book = nullptr;
-    while (book == nullptr) {
+    while (true) {
         cout << "Enter Book ID to add: ";
         if (!(cin >> bookId)) {
             cin.clear();
@@ -295,7 +295,9 @@ void LibrarySystem::addBookToList() {
             cout << "Error: Book ID must be positive.\n";
             continue;
         }
-    }    
+        break;
+    }
+
     Book* book = findBook(bookId);
     if (book == nullptr) {
         cout << "Error: Book with ID " << bookId << " not found.\n";
@@ -315,8 +317,7 @@ void LibrarySystem::addBookToList() {
 // Menu Option 4: Removes a book from an existing reading list using operator-=
 void LibrarySystem::removeBookFromList() {
     int listId;
-    ReadingList* list = nullptr;
-    while (list == nullptr) {
+    while (true) {
         cout << "Enter Reading List ID: ";
         if (!(cin >> listId)) {
             cin.clear();
@@ -330,13 +331,14 @@ void LibrarySystem::removeBookFromList() {
             cout << "Error: Reading List ID must be positive.\n";
             continue;
         }
-    }    
+        break;
+    }
+
     ReadingList* list = findReadingList(listId);
     if (list == nullptr) {
         cout << "Error: Reading list with ID " << listId << " not found.\n";
         return;
     }
-    
 
     int bookId;
     while (true) {
@@ -525,18 +527,21 @@ void LibrarySystem::borrowBook() {
 // Menu Option 6: Validates Rules R6-R7, processes return, and prints late fee (Rule R8)
 void LibrarySystem::returnBook() {
     int borrowingId;
-    cout << "Enter Borrowing ID: ";
-    if (!(cin >> borrowingId)) {
-        cin.clear();
+    while (true) {
+        cout << "Enter Borrowing ID: ";
+        if (!(cin >> borrowingId)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Error: Invalid input. Please enter a positive Borrowing ID.\n";
+            continue;
+        }
         cin.ignore(10000, '\n');
-        cout << "Error: Invalid input.\n";
-        return;
-    }
-    cin.ignore(10000, '\n');
 
-    if (borrowingId <= 0) {
-        cout << "Error: Invalid Borrowing ID.\n";
-        return;
+        if (borrowingId <= 0) {
+            cout << "Error: Borrowing ID must be positive.\n";
+            continue;
+        }
+        break;
     }
 
     Borrowing* borrowing = findBorrowing(borrowingId);
