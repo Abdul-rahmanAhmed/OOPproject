@@ -1,8 +1,21 @@
+/* Abdulrahman Ahmed Mohamed Ramzy
+	20256095
+	Mostafa Gamal Attia El-Ashkar
+	20255034
+	Ziad Ahmed Reda
+	20256077
+	Youssef Hassan El-Maghraby
+	20256050
+	Abdallah Aly Ahmed Yassin
+	20257008 
+*/
 #ifndef BORROWING_H
 #define BORROWING_H
 #include "Member.h"
 #include "LoanPeriod.h"
 #include "BorrowingStatus.h"
+using namespace std;
+
 class Borrowing
 {
 private:
