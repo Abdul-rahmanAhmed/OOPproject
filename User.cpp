@@ -58,7 +58,7 @@ void User::setName(string name)
 
 void User::setDepartment(string dept)
 {
-    this->department = dept;
+    department = dept;
 }
 
 // ----- Static Methods -----
