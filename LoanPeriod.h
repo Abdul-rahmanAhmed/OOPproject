@@ -34,7 +34,7 @@ public:
 	bool operator==(const LoanPeriod& other);
 	//FORMATS START DAY AND DURATION DAY TO READABLE FORMAT 
 	string toString() const;
-	int getStartDays() const;
+	int getStartDay() const;
 	int getDurationDays() const;
 	void setStartDay(int day);
 	void setDurationDays(int days);
