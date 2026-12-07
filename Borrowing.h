@@ -40,10 +40,10 @@ public:
 	double calculateLateFee(int returnDay) const;
 	bool returnBook(int returnDay);
 	/*====Operator Overaloading====*/
-	bool operator==(const Borrowing& other);
 	//CHECK IF BOOK IS BORROWED BY THE SAME MEMBER AND THE SAME BOOK IS BORROWED FOR THE SAME LOAN PERIOD 
-	bool operator>(const Borrowing& other);
+	bool operator==(const Borrowing& other);
 	//CHECKS IF DUE DATE OF SECOND BOOK IS EARLIER THAN THE FIRST BOOK
+	bool operator>(const Borrowing& other);
 	friend ostream& operator<<(ostream& os, const Borrowing& b);
 	/*=============================*/
 	int getBorrowingID() const;
