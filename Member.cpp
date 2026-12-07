@@ -77,10 +77,16 @@ int Member::getTotalBorrowed() const
 // ----- Setters -----
 void Member::setActiveLoans(int count)
 {
-    activeLoans = (count < 0) ? 0 : count;
+    if (count < 0)
+        activeLoans = 0;
+    else
+        activeLoans = count;
 }
 
 void Member::setTotalBorrowed(int count)
 {
-    totalBorrowed = (count < 0) ? 0 : count;
+    if (count < 0)
+        totalBorrowed = 0;
+    else
+        totalBorrowed = count;
 }
