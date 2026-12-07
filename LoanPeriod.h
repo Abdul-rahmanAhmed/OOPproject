@@ -9,10 +9,6 @@
 	Abdallah Aly Ahmed Yassin
 	20257008
 */
-#ifndef LOANPERIOD_H
-#define LOANPERIOD_H
-#include<string>
-using namespace std;
 // ============================================================
 // File:  LoanPeriod.h
 // Class: LoanPeriod
@@ -20,6 +16,10 @@ using namespace std;
 //        Stores the start day and the duration in days, and
 //        calculates the due day from them.
 // ============================================================
+#ifndef LOANPERIOD_H
+#define LOANPERIOD_H
+#include<string>
+using namespace std;
 class LoanPeriod
 {
 private:
@@ -28,9 +28,13 @@ private:
 public:
 	LoanPeriod();
 	LoanPeriod(int start, int duration);
+	//ADDS START DAY AND DURATION DAYS TO GET THE DUE DAY
 	int getDueDay()const;
+	//CHECKS IF TWO LOAN PERIODS ARE EQUAL BY COMPARING START DAY AND DURATION DAYS
 	bool operator==(const LoanPeriod& other);
+	//FORMATS START DAY AND DURATION DAY TO READABLE FORMAT 
 	string toString() const;
+	int getStartDays() const;
 	int getDurationDays() const;
 	void setStartDay(int day);
 	void setDurationDays(int days);
