@@ -9,12 +9,6 @@
 	Abdallah Aly Ahmed Yassin
 	20257008 
 */
-#ifndef BORROWING_H
-#define BORROWING_H
-#include "Member.h"
-#include "LoanPeriod.h"
-#include "BorrowingStatus.h"
-using namespace std;
 // ============================================================
 // File:  Borrowing.h
 // Class: Borrowing
@@ -23,6 +17,12 @@ using namespace std;
 //        the borrowing status, the actual return day, and the
 //        late fee, and keeps a static count of all borrowings.
 // ============================================================
+#ifndef BORROWING_H
+#define BORROWING_H
+#include "Member.h"
+#include "LoanPeriod.h"
+#include "BorrowingStatus.h"
+using namespace std;
 class Borrowing
 {
 private:
@@ -41,7 +41,7 @@ public:
 	bool returnBook(int returnDay);
 	/*====Operator Overaloading====*/
 	bool operator==(const Borrowing& other);
-	//CHECK IF BOOK IS BORROWED BY SAME MEMBER OR SAME BOOK BORROWED AT THE SAME TIME
+	//CHECK IF BOOK IS BORROWED BY THE SAME MEMBER AND THE SAME BOOK IS BORROWED FOR THE SAME LOAN PERIOD 
 	bool operator>(const Borrowing& other);
 	//CHECKS IF DUE DATE OF SECOND BOOK IS EARLIER THAN THE FIRST BOOK
 	friend ostream& operator<<(ostream& os, const Borrowing& b);
