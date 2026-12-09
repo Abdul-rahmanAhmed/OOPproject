@@ -15,7 +15,7 @@
 #include "ReadingList.h"
 using namespace std;
 
-static const int INITIAL_CAPACITY = 4;
+static const int INITIAL_CAPACITY = 2;
 
 // ---------- Constructors / destructor ----------
 
