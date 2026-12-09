@@ -1,8 +1,4 @@
 
-
-
-
-
 /* Abdulrahman Ahmed Mohamed Ramzy
     20256095
     Mostafa Gamal Attia El-Ashkar
@@ -37,8 +33,7 @@ private:
     int    bookCount;
     int    bookCapacity;
 
-    void grow();   // doubles the capacity
-
+    
 public:
     // Constructors 
     ReadingList();
@@ -58,7 +53,7 @@ public:
 
     // Getters / setters
     int         getListId() const       { return listId; }
-    string getListName() const     { return listName; }
+    string      getListName() const     { return listName; }
     Member*     getOwner() const        { return owner; }
     int         getBookCount() const    { return bookCount; }
     int         getBookCapacity() const { return bookCapacity; }
