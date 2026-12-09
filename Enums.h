@@ -44,7 +44,7 @@ enum class BookFormat {
 
 // ==================== HELPERS: enum -> string ====================
 
-inline std::string toString(MemberType t) {
+inline string toString(MemberType t) {
     switch (t) {
         case MemberType::STUDENT: return "STUDENT";
         case MemberType::FACULTY: return "FACULTY";
@@ -52,7 +52,7 @@ inline std::string toString(MemberType t) {
     return "UNKNOWN";
 }
 
-inline std::string toString(BorrowingStatus s) {
+inline string toString(BorrowingStatus s) {
     switch (s) {
         case BorrowingStatus::ACTIVE:   return "ACTIVE";
         case BorrowingStatus::RETURNED: return "RETURNED";
@@ -60,7 +60,7 @@ inline std::string toString(BorrowingStatus s) {
     return "UNKNOWN";
 }
 
-inline std::string toString(BookCategory c) {
+inline string toString(BookCategory c) {
     switch (c) {
         case BookCategory::SCIENCE:    return "SCIENCE";
         case BookCategory::TECHNOLOGY: return "TECHNOLOGY";
@@ -70,7 +70,7 @@ inline std::string toString(BookCategory c) {
     return "UNKNOWN";
 }
 
-inline std::string toString(BookFormat f) {
+inline string toString(BookFormat f) {
     switch (f) {
         case BookFormat::PRINTED:   return "PRINTED";
         case BookFormat::REFERENCE: return "REFERENCE";
