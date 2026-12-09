@@ -33,7 +33,8 @@ private:
     int    bookCount;
     int    bookCapacity;
 
-    
+    void grow();   // doubles the capacity
+
 public:
     // Constructors 
     ReadingList();
