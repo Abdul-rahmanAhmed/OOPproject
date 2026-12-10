@@ -88,7 +88,7 @@ Book* LibrarySystem::findBook(int id) const {
 // Searches borrowings array by borrowingId; returns nullptr if not found
 Borrowing* LibrarySystem::findBorrowing(int id) const {
     for (int i = 0; i < borrowingCount; ++i) {
-        if (borrowings[i]->getBorrowingId() == id) {
+        if (borrowings[i]->getBorrowingID() == id) {
             return borrowings[i];
         }
     }
