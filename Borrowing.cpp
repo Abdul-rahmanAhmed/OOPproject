@@ -20,6 +20,7 @@
 // ============================================================
 #include "Borrowing.h"
 #include "LoanPeriod.h"
+#include "BorrowingStatus.h
 #include<iostream>
 #include<string>
 using namespace std;
@@ -86,11 +87,11 @@ Book* Borrowing::getBook() const
 {
 	return *book;
 }
-LoanPeriod Borrowing::getPeriod()
+LoanPeriod Borrowing::getPeriod() const
 {
 	return period;
 }
-BorrowingStatus Borrowing::getStatus()
+BorrowingStatus Borrowing::getStatus() const
 {
 	return status;
 }
