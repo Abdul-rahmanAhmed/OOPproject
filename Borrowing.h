@@ -21,7 +21,8 @@
 #define BORROWING_H
 #include "Member.h"
 #include "LoanPeriod.h"
-#include "BorrowingStatus.h"
+#include "Book.h"
+enum class BorrowingStatus;
 using namespace std;
 class Borrowing
 {
@@ -53,6 +54,6 @@ public:
 	BorrowingStatus getStatus() const;
 	int getReturnDay() const;
 	double getLateFee() const;
-	static int getTotalBorrowings()
+	static int getTotalBorrowings();
 };
 #endif

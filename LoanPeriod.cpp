@@ -31,27 +31,34 @@ LoanPeriod::LoanPeriod()
 }
 LoanPeriod::LoanPeriod(int start, int duration)
 {
+	while (start < 1 || start > 31)
+	{
+		cout << "Invalid start day. Please enter a value between 1 and 31: ";
+		cin >> start;
+	}
+	while (duration < 0)
+	{
+		cout << "Invalid duration. Please enter a positive value: ";
+		cin >> duration;
+	}
 	startDay = start;
 	durationDays = duration;
 }
 int LoanPeriod::getDueDay() const
 {
+		if ((durationDays + startDay) > 31)
+		{
+			return (durationDays + startDay) - 31;
+		}
 	return durationDays + startDay;
 }
-bool LoandPeriod::operator==(const LoanPeriod& other)
+bool LoanPeriod::operator==(const LoanPeriod& other) const
 {
 	return startDay == other.startDay && durationDays == other.durationDays;
 }
 string LoanPeriod::toString() const
 {
-	if (durationDays > 0)
-	{
-		if (durationDays > 31)
-		{
-			durationDays = 0;
-		}
-	}
-	return "Start Day: " + to_string(startDay) + "\n" + "Duration: " + to_string(durationDays) + "\n" + "Final Day: " + to_string(getDueDay());
+	return "Day " + to_string(startDay) + "to day: "+ to_string(getDueDay());
 }
 int LoanPeriod::getDurationDays() const
 {

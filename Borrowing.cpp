@@ -20,7 +20,9 @@
 // ============================================================
 #include "Borrowing.h"
 #include "LoanPeriod.h"
-#include "BorrowingStatus.h
+#include "Member.h"
+#include "Book.h"
+#include "Enums.h"
 #include<iostream>
 #include<string>
 using namespace std;
@@ -30,8 +32,11 @@ Borrowing::Borrowing():
 	borrowingID(0), member(nullptr), book(nullptr), period() {}
 
 //Parameterized Constructor
-Borrowing::Borrowing(int id, Member* m, Book* b, LoanPeriod p, int rDay):
-	borrowingID(id), member(m), book(b), period(p), returnDay(rday), totalBorrowings++ {}
+Borrowing::Borrowing(int id, Member* m, Book* b, LoanPeriod p):
+	borrowingID(id), member(m), book(b), period(p)
+{
+	totalBorrowings++;
+}
 
 //2EGP EXTRA FEE ON EVERY LATE DAY PASSED!
 double Borrowing::calculateLateFee(int returnDay) const
@@ -39,7 +44,7 @@ double Borrowing::calculateLateFee(int returnDay) const
 {
 	if (returnDay > period.getDueDay())
 	{
-		return lateFee=(returnDay - period.getDueDay()) * -2;
+		return (returnDay - period.getDueDay()) * -2;
 	}
 	else
 	{
@@ -62,7 +67,7 @@ bool Borrowing::returnBook(int returnDay)
 //Operator Overloading
 bool Borrowing::operator==(const Borrowing& other)
 {
-	return *book == *other.book && *member == *other.member && returnDay == other.returnDay;
+	return book == other.book && member == other.member && returnDay == other.returnDay;
 }
 
 bool Borrowing::operator>(const Borrowing& other)
@@ -70,9 +75,11 @@ bool Borrowing::operator>(const Borrowing& other)
 	return other.returnDay > returnDay;
 }
 
-friend Borrowing::ostream& operator<<(ostream& out, const Borrowing& other)
+ostream& operator<<(ostream& out, const Borrowing& other)
 {
-	out << "Member: " << *member << endl << "Book: " << *book << endl << "Return Day: " << returnDay << endl;
+	out << "Member: " << other.member << endl
+		<< "Book: " << other.book << endl
+		<< "Return Day: " << other.returnDay << endl;
 	return out;
 }
 //GETTERS
@@ -82,11 +89,11 @@ int Borrowing::getBorrowingID() const
 }
 Member* Borrowing:: getMember() const
 {
-	return *member;
+	return member;
 }
 Book* Borrowing::getBook() const
 {
-	return *book;
+	return book;
 }
 LoanPeriod Borrowing::getPeriod() const
 {
@@ -100,14 +107,14 @@ int Borrowing::getReturnDay() const
 {
 	return returnDay;
 }
-double getLateFee() const
+double Borrowing::getLateFee() const
 {
 	return lateFee;
 }
 //initializing static member
 int Borrowing::totalBorrowings = 0;
 
-static int Borrowing::getTotalBorrowings()
+int Borrowing::getTotalBorrowings()
 {
 	return totalBorrowings;
 }
