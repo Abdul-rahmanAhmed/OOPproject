@@ -33,12 +33,13 @@ Borrowing::Borrowing():
 Borrowing::Borrowing(int id, Member* m, Book* b, LoanPeriod p, int rDay):
 	borrowingID(id), member(m), book(b), period(p), returnDay(rday), totalBorrowings++ {}
 
-//10EGP EXTRA FEE ON EVERY LATE DAY PASSED!
+//2EGP EXTRA FEE ON EVERY LATE DAY PASSED!
 double Borrowing::calculateLateFee(int returnDay) const
+//Mulltiply by negative because lateFee will be represented negatively due to the due days represented by a negative value
 {
 	if (returnDay > period.getDueDay())
 	{
-		return lateFee=(returnDay - period.getDueDay()) * -10;
+		return lateFee=(returnDay - period.getDueDay()) * -2;
 	}
 	else
 	{
@@ -48,7 +49,7 @@ double Borrowing::calculateLateFee(int returnDay) const
 
 bool Borrowing::returnBook(int returnDay)
 {
-	if (returnDay <= period.getDueDay()
+	if (returnDay <= period.getDueDay())
 	{
 		return true;
 	}
