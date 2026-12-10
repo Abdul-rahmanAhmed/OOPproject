@@ -79,8 +79,8 @@ bool Borrowing::operator>(const Borrowing& other)
 
 ostream& operator<<(ostream& out, const Borrowing& other)
 {
-	out << "Member: " << other.member << endl
-		<< "Book: " << other.book << endl
+	out << "Member: " << (void*)other.member << endl
+		<< "Book: " << (void*)other.book << endl
 		<< "Return Day: " << other.returnDay << endl;
 	return out;
 }
