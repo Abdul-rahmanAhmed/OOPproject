@@ -79,9 +79,35 @@ bool Borrowing::operator>(const Borrowing& other)
 
 ostream& operator<<(ostream& out, const Borrowing& other)
 {
-	out << "Member: " << (void*)other.member << endl
-		<< "Book: " << (void*)other.book << endl
-		<< "Return Day: " << other.returnDay << endl;
+	out << "Borrowing ID: " << other.borrowingID << '\n'
+		<< "Member: ";
+	if (other.member != nullptr) {
+		out << other.member->getName() << " (ID: "
+			<< other.member->getUserId() << ")\n";
+	} else {
+		out << "Unknown\n";
+	}
+
+	out << "Book: ";
+	if (other.book != nullptr) {
+		out << other.book->getTitle() << " (ID: "
+			<< other.book->getBookId() << ")\n";
+	} else {
+		out << "Unknown\n";
+	}
+
+	out << "Start Day: " << other.period.getStartDay() << '\n'
+		<< "Duration: " << other.period.getDurationDays() << " days\n"
+		<< "Due Day: " << other.period.getDueDay() << '\n'
+		<< "Status: " << toString(other.status) << '\n';
+
+	if (other.status == BorrowingStatus::RETURNED) {
+		out << "Return Day: " << other.returnDay << '\n'
+			<< "Late Fee: " << other.lateFee << " EGP\n";
+	} else {
+		out << "Return Day: Not returned yet\n";
+	}
+
 	return out;
 }
 //GETTERS
