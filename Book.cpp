@@ -35,8 +35,8 @@ void Book::displayBook() const
     cout << "Book ID: " << bookId
          << " | Title: " << title
          << " | Author: " << author
-         << " | Category: " << bookCategoryToString(category)
-         << " | Format: " << bookFormatToString(format)
+         << " | Category: " << toString(category)
+         << " | Format: " << toString(format)
          << " | Copies: " << availableCopies << "/" << totalCopies << endl;
 }
 
