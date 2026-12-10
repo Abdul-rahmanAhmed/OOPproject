@@ -552,7 +552,7 @@ void LibrarySystem::returnBook() {
 
     // Rule R7: Only an ACTIVE borrowing can be returned
     if (borrowing->getStatus() != BorrowingStatus::ACTIVE) {
-        cout << "Error: Borrowing ID " << borrowingId << " has already been returned (Rule R7).\n";
+        cout << "Error: Borrowing ID " << borrowingId << " has already been returned.\n";
         return;
     }
 
@@ -578,6 +578,7 @@ void LibrarySystem::returnBook() {
 
     // Rule R10: Updates borrowing status, returnDay, lateFee, and increments book availableCopies
     if (borrowing->returnBook(returnDay)) {
+        borrowing->getBook()->returnCopy();
         // Controller decrements member activeLoans exactly once
         borrowing->getMember()->completeLoan();
         cout << "Book returned successfully! Late fee: " << borrowing->getLateFee() << " EGP\n";

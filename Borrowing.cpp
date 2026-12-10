@@ -29,11 +29,13 @@ using namespace std;
 
 //Default Constructor using initializer list for initializing LoanPeriod
 Borrowing::Borrowing(): 
-	borrowingID(0), member(nullptr), book(nullptr), period() {}
+	borrowingID(0), member(nullptr), book(nullptr), period(),
+	status(BorrowingStatus::RETURNED), returnDay(0), lateFee(0.0) {}
 
 //Parameterized Constructor
 Borrowing::Borrowing(int id, Member* m, Book* b, LoanPeriod p):
-	borrowingID(id), member(m), book(b), period(p)
+	borrowingID(id), member(m), book(b), period(p),
+	status(BorrowingStatus::ACTIVE), returnDay(0), lateFee(0.0)
 {
 	totalBorrowings++;
 }
@@ -54,14 +56,14 @@ double Borrowing::calculateLateFee(int returnDay) const
 
 bool Borrowing::returnBook(int returnDay)
 {
-	if (returnDay <= period.getDueDay())
-	{
-		return true;
-	}
-	else
-	{
+	if (status != BorrowingStatus::ACTIVE) {
 		return false;
 	}
+
+	this->returnDay = returnDay;
+	lateFee = calculateLateFee(returnDay);
+	status = BorrowingStatus::RETURNED;
+	return true;
 }
 
 //Operator Overloading
