@@ -570,7 +570,7 @@ void LibrarySystem::returnBook() {
         // Rule R6: Return day must be positive and not earlier than start day
         if (returnDay <= 0 || returnDay < borrowing->getPeriod().getStartDay()) {
             cout << "Error: Return day must be a positive integer on or after the start day ("
-                 << borrowing->getPeriod().getStartDay() << ") (Rule R6).\n";
+                 << borrowing->getPeriod().getStartDay() << ").\n";
             continue;
         }
         break;
