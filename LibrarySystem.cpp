@@ -453,7 +453,7 @@ void LibrarySystem::borrowBook() {
         cin.ignore(10000, '\n');
 
         if (startDay <= 0) {
-            cout << "Error: Start day must be a positive integer (Rule R6).\n";
+            cout << "Error: Start day must be a positive integer.\n";
             continue;
         }
         break;
