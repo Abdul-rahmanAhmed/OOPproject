@@ -30,7 +30,7 @@ using namespace std;
 //Default Constructor using initializer list for initializing LoanPeriod
 Borrowing::Borrowing(): 
 	borrowingID(0), member(nullptr), book(nullptr), period(),
-	status(BorrowingStatus::RETURNED), returnDay(0), lateFee(0.0) {}
+	status(BorrowingStatus::ACTIVE), returnDay(0), lateFee(0.0) {}
 
 //Parameterized Constructor
 Borrowing::Borrowing(int id, Member* m, Book* b, LoanPeriod p):
@@ -46,7 +46,7 @@ double Borrowing::calculateLateFee(int returnDay) const
 	const int dueDay = period.getStartDay() + period.getDurationDays();
 	if (returnDay > dueDay)
 	{
-		return (returnDay - dueDay) * -2;
+		return (returnDay - dueDay) * 2.0; // 2 EGP per late day
 	}
 	else
 	{
@@ -56,25 +56,29 @@ double Borrowing::calculateLateFee(int returnDay) const
 
 bool Borrowing::returnBook(int returnDay)
 {
-	if (status != BorrowingStatus::ACTIVE) {
-		return false;
-	}
+	if (status != BorrowingStatus::ACTIVE)
+		return false;    
+	if (returnDay < period.getStartDay()) // R6: not before the start day
+        return false;
 
 	this->returnDay = returnDay;
 	lateFee = calculateLateFee(returnDay);
 	status = BorrowingStatus::RETURNED;
-	return true;
+
+	if (book != nullptr)
+    	book->returnCopy();
+    return true;
 }
 
 //Operator Overloading
-bool Borrowing::operator==(const Borrowing& other)
+bool Borrowing::operator==(const Borrowing& other)const
 {
-	return book == other.book && member == other.member && returnDay == other.returnDay;
+	return book == other.book && member == other.member && period.getDueDay() == other.period.getDueDay();
 }
 
-bool Borrowing::operator>(const Borrowing& other)
+bool Borrowing::operator>(const Borrowing& other)const
 {
-	return other.returnDay > returnDay;
+	return period.getStartDay() + period.getDurationDays() > other.period.getStartDay() + other.period.getDurationDays();
 }
 
 ostream& operator<<(ostream& out, const Borrowing& other)

@@ -58,7 +58,11 @@ bool LoanPeriod::operator==(const LoanPeriod& other) const
 }
 string LoanPeriod::toString() const
 {
-	return "Day " + to_string(startDay) + "to day: "+ to_string(getDueDay());
+	return "Day " + to_string(startDay) + " to day "+ to_string(getDueDay());
+}
+int LoanPeriod::getStartDay() const
+{
+	return startDay;
 }
 int LoanPeriod::getDurationDays() const
 {
@@ -72,7 +76,4 @@ void LoanPeriod::setDurationDays(int days)
 {
 	durationDays = days;
 }
-int LoanPeriod::getStartDay() const
-{
-	return startDay;
-}
+

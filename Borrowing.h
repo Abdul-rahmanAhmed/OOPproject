@@ -42,9 +42,9 @@ public:
 	bool returnBook(int returnDay);
 	/*====Operator Overaloading====*/
 	//CHECK IF BOOK IS BORROWED BY THE SAME MEMBER AND THE SAME BOOK IS BORROWED FOR THE SAME LOAN PERIOD 
-	bool operator==(const Borrowing& other);
+	bool operator==(const Borrowing& other)const;
 	//CHECKS IF DUE DATE OF SECOND BOOK IS EARLIER THAN THE FIRST BOOK
-	bool operator>(const Borrowing& other);
+	bool operator>(const Borrowing& other)const;
 	friend ostream& operator<<(ostream& os, const Borrowing& b);
 	/*=============================*/
 	int getBorrowingID() const;
