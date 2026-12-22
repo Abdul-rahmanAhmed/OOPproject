@@ -19,50 +19,29 @@
 int User::totalUsers = 0;
 
 // ----- Constructors / Destructor -----
-User::User(): userId(0), name(""), department("")
+User::User(): userId(0), name(""), department("") //Default Constructor
 {
-    totalUsers++;
+    totalUsers++; //Increment Static totalUsers Counter
 }
 
-User::User(int id, string name, string dept): userId(id), name(name), department(dept)
+User::User(int id, string name, string dept): userId(id), name(name), department(dept) //Parameterized Constructor
 {
-    totalUsers++;
+    totalUsers++; //Increment Static totalUsers Counter
 }
 
-User::~User()
+User::~User() //Destructor
 {
     // Nothing to delete: User owns no dynamic memory
 }
 
+// Implementing Accessors and Mutators for Encapsulation
 // ----- Getters -----
-int User::getUserId() const
-{
-    return userId;
-}
-
-string User::getName() const
-{
-    return name;
-}
-
-string User::getDepartment() const
-{
-    return department;
-}
+int User::getUserId() const { return userId; }
+string User::getName() const { return name; }
+string User::getDepartment() const { return department; }
 
 // ----- Setters -----
-void User::setName(string name)
-{
-    this->name = name;
-}
-
-void User::setDepartment(string dept)
-{
-    department = dept;
-}
-
+void User::setName(string newName) { name = newName; }
+void User::setDepartment(string dept) { department = dept; }
 // ----- Static Methods -----
-int User::getTotalUsers()
-{
-    return totalUsers;
-}
+int User::getTotalUsers() { return totalUsers; }

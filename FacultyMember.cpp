@@ -32,39 +32,14 @@ void FacultyMember::displayInfo() const
          << "Office: " << officeRoom << endl;
 }
 
-string FacultyMember::getRole() const
-{
-    return "Faculty";
-}
-
-int FacultyMember::getBorrowingLimit() const
-{
-    return 5;
-}
-
-int FacultyMember::getMaxLoanDays() const
-{
-    return 28;
-}
+string FacultyMember::getRole() const { return "Faculty"; }
+int FacultyMember::getBorrowingLimit() const { return 5; }
+int FacultyMember::getMaxLoanDays() const { return 28; }
 
 // ----- Getters -----
-string FacultyMember::getAcademicRank() const
-{
-    return academicRank;
-}
-
-string FacultyMember::getOfficeRoom() const
-{
-    return officeRoom;
-}
+string FacultyMember::getAcademicRank() const { return academicRank; }
+string FacultyMember::getOfficeRoom() const { return officeRoom; }
 
 // ----- Setters -----
-void FacultyMember::setAcademicRank(string rank)
-{
-    academicRank = rank;
-}
-
-void FacultyMember::setOfficeRoom(string room)
-{
-    officeRoom = room;
-}
+void FacultyMember::setAcademicRank(string rank) { academicRank = rank; }
+void FacultyMember::setOfficeRoom(string room) { officeRoom = room; }

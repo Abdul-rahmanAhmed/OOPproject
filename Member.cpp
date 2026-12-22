@@ -33,21 +33,11 @@ void Member::displayInfo() const
          << "Total borrowed: " << totalBorrowed << endl;
 }
 
-string Member::getRole() const
-{
-    return "Student";
-}
+string Member::getRole() const { return "Student"; }
 
 // ----- Virtual functions -----
-int Member::getBorrowingLimit() const
-{
-    return 3;
-}
-
-int Member::getMaxLoanDays() const
-{
-    return 14;
-}
+int Member::getBorrowingLimit() const { return 3; }
+int Member::getMaxLoanDays() const { return 14; }
 
 // ----- Loan management -----
 void Member::addLoan()
@@ -64,15 +54,8 @@ void Member::completeLoan()
 }
 
 // ----- Getters -----
-int Member::getActiveLoans() const
-{
-    return activeLoans;
-}
-
-int Member::getTotalBorrowed() const
-{
-    return totalBorrowed;
-}
+int Member::getActiveLoans() const { return activeLoans; }
+int Member::getTotalBorrowed() const { return totalBorrowed; }
 
 // ----- Setters -----
 void Member::setActiveLoans(int count)
