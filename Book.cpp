@@ -62,6 +62,26 @@ void Book::returnCopy()
     if (availableCopies < totalCopies)
         availableCopies++;
 }
+// ----- Setters -----
+void Book::setTitle(string title)
+{
+    this->title = title;
+}
+
+void Book::setAuthor(string author)
+{
+    this->author = author;
+}
+
+void Book::setCategory(BookCategory cat)
+{
+    category = cat;
+}
+
+void Book::setFormat(BookFormat fmt)
+{
+    format = fmt;
+}
 
 // ----- Getters -----
 int Book::getBookId() const
@@ -97,27 +117,6 @@ int Book::getTotalCopies() const
 int Book::getAvailableCopies() const
 {
     return availableCopies;
-}
-
-// ----- Setters -----
-void Book::setTitle(string title)
-{
-    this->title = title;
-}
-
-void Book::setAuthor(string author)
-{
-    this->author = author;
-}
-
-void Book::setCategory(BookCategory cat)
-{
-    category = cat;
-}
-
-void Book::setFormat(BookFormat fmt)
-{
-    format = fmt;
 }
 
 void Book::setTotalCopies(int copies)
