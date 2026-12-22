@@ -46,6 +46,14 @@ public:
     bool borrowCopy(); // availableCopies-- if positive; false otherwise
     void returnCopy(); // availableCopies++, never above totalCopies
 
+ // ----- Setters -----
+    void setTitle(string title);
+    void setAuthor(string author);
+    void setCategory(BookCategory cat);
+    void setFormat(BookFormat fmt);
+    void setTotalCopies(int copies);
+    void setAvailableCopies(int copies);
+
     // ----- Getters -----
     int getBookId() const;
     string getTitle() const;
@@ -54,14 +62,6 @@ public:
     BookFormat getFormat() const;
     int getTotalCopies() const;
     int getAvailableCopies() const;
-
-    // ----- Setters -----
-    void setTitle(string title);
-    void setAuthor(string author);
-    void setCategory(BookCategory cat);
-    void setFormat(BookFormat fmt);
-    void setTotalCopies(int copies);
-    void setAvailableCopies(int copies);
 };
 
 #endif // BOOK_H
